@@ -53,3 +53,11 @@ Las pruebas cubren autenticación, cambios de estado, eventos en vivo, subida y 
 ## Despliegue
 
 El proyecto incluye un Dockerfile y funciona con cualquier alojamiento que ejecute Node. Configurá `PORT`, `CONTROL_TOKEN` y un volumen persistente para `DATA_DIR`. GitHub Pages por sí solo no ejecuta el servidor de sincronización. Protegé el token y usá HTTPS si exponés el servicio a Internet. Las pantallas y las pistas son públicas para quienes tengan acceso a la dirección del servidor.
+
+## Versión GitHub Pages
+
+La carpeta `site/` contiene la versión estática para GitHub Pages. La pantalla está en la raíz y el panel en `control.html`. El flujo de Pages publica esa carpeta al actualizarla.
+
+Para vincular dispositivos, abrí **Vincular** en la pantalla y copiá el enlace al teléfono. El panel conecta directamente con la pantalla mediante WebRTC y el servicio de señalización PeerJS Cloud. El código funciona como una clave de acceso, así que compartilo solo con quien deba controlar la pantalla. La pantalla debe permanecer abierta y conectada. Las redes que bloquean conexiones entre pares pueden requerir un servidor TURN propio o la versión Node.
+
+Las pistas enviadas se guardan en el navegador de la pantalla mediante IndexedDB. Se pueden perder si se borran los datos del navegador. GitHub Pages no ejecuta el servidor Node de la versión original.

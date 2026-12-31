@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20">
+<title>Año Nuevo · Medianoche</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
+<body class="display">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<main class="shell">
+<header class="top">
+ <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 23 15 36 10 27 21 38 27 24 26 20 38 16 26 2 27 13 21 4 10 17 15Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="20" cy="21" r="3" fill="currentColor"/></svg></div>
+ <button id="pairButton" class="pair-button" type="button" aria-label="Vincular control">Vincular</button>
+ <button id="fullscreen" type="button" aria-label="Alternar pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+</header>
+<section class="stage" aria-labelledby="title">
+ <div class="hero">
+  <h1 id="title">Año Nuevo <em id="year">2027</em></h1>
+  <p id="midnightMessage" class="midnight-message" role="status" hidden></p>
+  <div class="count" role="timer" aria-label="Tiempo restante para Año Nuevo">
+   <div class="unit"><strong id="days">00</strong><span>Días</span></div><i>:</i>
+   <div class="unit"><strong id="hours">00</strong><span>Horas</span></div><i>:</i>
+   <div class="unit"><strong id="minutes">00</strong><span>Minutos</span></div><i>:</i>
+   <div class="unit"><strong id="seconds">00</strong><span>Segundos</span></div>
+  </div>
+ </div>
+ <div class="object"><canvas id="orb" aria-hidden="true"></canvas></div>
+</section>
+<footer class="bottom"><button id="enableAudio" type="button">Activar sonido</button></footer>
+</main>
+<dialog id="pairDialog"><form method="dialog"><h2>Vincular control</h2><p>Abrí el panel en el teléfono y usá este código.</p><output id="pairCode">Conectando…</output><p id="pairStatus" role="status"></p><div class="row"><button id="copyPair" type="button">Copiar enlace</button><a href="./control.html" target="_blank" rel="noopener">Abrir panel</a><button>Cerrar</button></div></form></dialog>
+<audio id="music" preload="none" loop></audio>
+<script src="./peerjs.min.js"></script><script src="./pages-bridge.js"></script><script src="./scene.js"></script><script src="./orb.js"></script><script src="./display.js"></script>
+</body></html>
