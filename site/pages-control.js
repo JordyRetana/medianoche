@@ -30,7 +30,7 @@
    reset();feedback('Conectando…');peer=new Peer();
    peer.on('open',()=>{
      conn=peer.connect(code,{reliable:true});
-     conn.on('open',()=>feedback('Recibiendo configuración…'));
+     conn.on('open',()=>{sessionStorage.setItem('medianoche-pair-code',code);feedback('Recibiendo configuración…');});
      conn.on('data',m=>{if(m.type==='state'){render(m.data);$('login').hidden=true;$('panel').hidden=false;feedback('Pantalla conectada.');}if(m.type==='notice')feedback(m.text);});
      conn.on('close',()=>{reset();feedback('La pantalla se desconectó.');});
      conn.on('error',()=>{reset();feedback('No se pudo conectar.');});
@@ -38,7 +38,7 @@
    peer.on('error',()=>{reset();feedback('No se pudo conectar. Revisá el código y la red.');});
  }
  $('login').onsubmit=e=>{e.preventDefault();join($('token').value.trim());};
- $('logout').onclick=()=>{reset();feedback('Control desconectado.');};
+ $('logout').onclick=()=>{sessionStorage.removeItem('medianoche-pair-code');reset();feedback('Control desconectado.');};
  $('track').onchange=()=>{if($('track').value)change({track:$('track').value});};
  $('midnightTrack').onchange=()=>change({midnightTrack:$('midnightTrack').value});
  $('quality').onchange=()=>change({quality:$('quality').value});
@@ -90,5 +90,6 @@
  showLinks();
  const code=new URLSearchParams(location.hash.slice(1)).get('pair');
  if(code){$('token').value=code;history.replaceState(null,'',location.pathname);join(code);}
+ else {const saved=sessionStorage.getItem('medianoche-pair-code');if(saved){$('token').value=saved;join(saved);}}
  addEventListener('pagehide',()=>peer?.destroy());
 })();

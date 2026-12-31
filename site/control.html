@@ -28,5 +28,26 @@
 <button id="finale" type="button">Lanzar gran celebración</button></section>
 <button id="logout" type="button">Cerrar sesión del panel</button>
 </div>
+<section class="panel spotify-panel" aria-labelledby="spotifyTitle">
+<h2 id="spotifyTitle">Spotify Connect</h2>
+<p>Buscá canciones y controlá un dispositivo de tu cuenta de Spotify.</p>
+<details id="spotifySetup"><summary>Configuración inicial</summary>
+<p>Registrá una aplicación en el <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">Dashboard de Spotify ↗</a> y agregá esta URI de redirección.</p>
+<code id="spotifyRedirect"></code>
+<label for="spotifyClient">Client ID de tu aplicación</label><input id="spotifyClient" type="text" autocomplete="off" spellcheck="false" placeholder="Client ID">
+<button id="saveSpotifyClient" type="button">Guardar configuración</button>
+<p>Usá únicamente el Client ID público. Nunca ingresés el Client Secret.</p>
+</details>
+<div class="row"><button id="spotifyLogin" type="button">Conectar Spotify</button><button id="spotifyLogout" type="button" hidden>Desconectar Spotify</button></div>
+<div id="spotifyControls" hidden>
+<label for="spotifyDevice">Dispositivo Spotify Connect</label>
+<div class="row"><select id="spotifyDevice"><option value="">Dispositivo activo</option></select><button id="spotifyRefresh" type="button">Actualizar</button></div>
+<form id="spotifySearchForm"><label for="spotifyQuery">Buscar en Spotify</label><div class="row"><input id="spotifyQuery" type="search" placeholder="Canción o artista" required><button>Buscar</button></div></form>
+<ul id="spotifyResults"></ul>
+<div class="row"><button id="spotifyPrev" type="button">Anterior</button><button id="spotifyPlay" type="button">Reproducir</button><button id="spotifyPause" type="button">Pausar</button><button id="spotifyNext" type="button">Siguiente</button></div>
+<p id="spotifyNow"></p>
+</div>
+<p id="spotifyStatus" role="status" aria-live="polite"></p>
+</section>
 <p id="feedback" role="status" aria-live="polite"></p>
-</main><script src="./peerjs.min.js"></script><script src="./pages-control.js"></script></body></html>
+</main><script src="./peerjs.min.js"></script><script src="./pages-control.js"></script><script src="./spotify.js"></script></body></html>

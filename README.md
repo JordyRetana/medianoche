@@ -68,6 +68,17 @@ La versión de Pages muestra un árbol animado, fuegos y nieve. **Vincular** abr
 
 La pista aportada «El Año Viejo» queda seleccionada para medianoche en la versión Pages. Se puede cambiar o quitar desde el panel. Activá el sonido en la pantalla antes del evento si el navegador lo solicita.
 
+## Spotify Connect en el panel
+
+El panel permite buscar canciones y controlar la reproducción en un dispositivo Spotify Connect de tu cuenta. Spotify reproduce en ese dispositivo de forma independiente de la pantalla de celebración. Para la pista automática de medianoche, usá un archivo de audio autorizado en la sección Música.
+
+1. En el [Dashboard de Spotify](https://developer.spotify.com/dashboard), registrá una aplicación de Web API y agregá `https://jordyretana.github.io/medianoche/control.html` como Redirect URI exacta.
+2. En **Configuración inicial** del panel, guardá el Client ID público. No ingresés el Client Secret.
+3. Tocá **Conectar Spotify** y autorizá tu cuenta. En modo de desarrollo, agregá la cuenta autorizada a los usuarios de la aplicación si corresponde.
+4. Abrí Spotify en un dispositivo compatible con una cuenta Premium, actualizá los dispositivos y buscá una canción. Elegí **Reproducir** para enviarla al dispositivo.
+
+La sesión de autorización se guarda solo en la pestaña del panel. Si cerrás la pestaña, puede ser necesario conectar de nuevo. Los controles requieren acceso a la API de Spotify y un dispositivo disponible.
+
 El panel permite guardar enlaces de YouTube y Spotify como accesos externos. La reproducción automática en la pantalla utiliza archivos de audio incluidos o subidos al navegador de la pantalla. Los enlaces externos se abren en sus servicios y no conectan cuentas de Spotify.
 
 El archivo de audio incluido en `site/` es público junto con el sitio. Las imágenes WebP del árbol se usan en el modo de bajo consumo.
