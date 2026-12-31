@@ -31,7 +31,7 @@
 </section>
 <footer class="bottom"><button id="enableAudio" type="button">Activar sonido</button></footer>
 </main>
-<dialog id="pairDialog"><form method="dialog"><h2>Vincular control</h2><p>Abrí el panel en el teléfono y usá este código.</p><output id="pairCode">Conectando…</output><p id="pairStatus" role="status"></p><div class="row"><button id="copyPair" type="button">Copiar enlace</button><a href="./control.html" target="_blank" rel="noopener">Abrir panel</a><button>Cerrar</button></div></form></dialog>
-<audio id="music" preload="none" loop></audio>
-<script src="./peerjs.min.js"></script><script src="./pages-bridge.js"></script><script src="./scene.js"></script><script src="./orb.js"></script><script src="./display.js"></script>
+<dialog id="pairDialog"><form method="dialog"><h2>Vincular control</h2><p>Escaneá el QR con el teléfono para abrir el panel vinculado.</p><canvas id="pairQr" width="320" height="320" aria-label="Código QR de vinculación"></canvas><p id="pairStatus" role="status"></p><div class="row"><button id="copyPair" type="button">Copiar enlace</button><button>Cerrar</button></div></form></dialog>
+<audio id="music" preload="none"></audio>
+<script src="./qrcode.js"></script><script src="./peerjs.min.js"></script><script src="./pages-bridge.js"></script><script src="./scene.js"></script><script src="./orb.js"></script><script src="./display.js"></script>
 </body></html>

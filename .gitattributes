@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.wav binary
 *.mid binary
+
+*.mp3 binary
+*.webp binary

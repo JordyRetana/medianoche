@@ -102,6 +102,9 @@
     }
     ctx.globalAlpha=1;
   }
+  const snow=Array.from({length:80},(_,i)=>({
+    x:(i*0.61803398875%1),y:(i*.41421356237%1),s:.6+(i%5)*.35,phase:i*1.72
+  }));
   function render(t){
     requestAnimationFrame(render);
     if(!last){last=t;return;}
@@ -140,6 +143,15 @@
       ctx.globalAlpha=Math.max(.04,1-a/p.life);ctx.strokeStyle=p.color;ctx.lineWidth=low?1.6:2;
       ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
       if(!low&&a<.6){ctx.fillStyle='#fff1c5';ctx.fillRect(x-1,y-1,2,2);}
+    }
+    ctx.globalAlpha=1;
+    // Sparse snow in front of the valley.
+    for(let i=0;i<(low?24:65);i++){
+      const f=snow[i],time=reduced?0:t*.001;
+      const x=((f.x*w+Math.sin(time*.6+f.phase)*18+time*5)%w+w)%w;
+      const y=(f.y*h+time*(8+f.s*7))%h;
+      ctx.globalAlpha=.18+f.s*.10;ctx.fillStyle='#fff0d7';
+      ctx.beginPath();ctx.arc(x,y,f.s,0,Math.PI*2);ctx.fill();
     }
     ctx.globalAlpha=1;
   }

@@ -6,10 +6,14 @@
    latest=data;const s=data.state;
    const sig=data.tracks.map(t=>t.id+':'+t.name).join('|');
    if(sig!==signature){
-     $('track').replaceChildren(...data.tracks.map(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;return o;}));
+     for(const id of ['track','midnightTrack']){
+       const options=data.tracks.map(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.name;return o;});
+       const empty=document.createElement('option');empty.value='';empty.textContent='Sin pista';
+       $(id).replaceChildren(empty,...options);
+     }
      signature=sig;
    }
-   $('track').value=s.track;$('quality').value=s.quality;$('effects').checked=s.effects;
+   $('track').value=s.track;$('midnightTrack').value=s.midnightTrack||'';$('quality').value=s.quality;$('effects').checked=s.effects;
    if(document.activeElement!==$('volume')){$('volume').value=Math.round(s.volume*100);$('volumeValue').textContent=Math.round(s.volume*100)+'%';}
  }
  function change(patch){
@@ -35,10 +39,11 @@
  }
  $('login').onsubmit=e=>{e.preventDefault();join($('token').value.trim());};
  $('logout').onclick=()=>{reset();feedback('Control desconectado.');};
- $('track').onchange=()=>change({track:$('track').value});
+ $('track').onchange=()=>{if($('track').value)change({track:$('track').value});};
+ $('midnightTrack').onchange=()=>change({midnightTrack:$('midnightTrack').value});
  $('quality').onchange=()=>change({quality:$('quality').value});
  $('effects').onchange=()=>change({effects:$('effects').checked});
- $('play').onclick=()=>change({playing:true});$('pause').onclick=()=>change({playing:false});
+ $('play').onclick=()=>{const track=$('track').value;if(track)change({track,playing:true});};$('pause').onclick=()=>change({playing:false});
  $('volume').oninput=()=>{$('volumeValue').textContent=$('volume').value+'%';};
  $('volume').onchange=()=>change({volume:Number($('volume').value)/100});
  $('finale').onclick=()=>change({finale:true});
@@ -59,6 +64,30 @@
    catch{feedback('No se pudo enviar la pista.');}
    finally{$('sendAudio').disabled=false;}
  };
+
+ function searches(){
+   const q=encodeURIComponent($('searchSong').value.trim());
+   $('searchYoutube').href='https://www.youtube.com/results?search_query='+q;
+   $('searchSpotify').href='https://open.spotify.com/search/'+q;
+ }
+ $('searchSong').oninput=searches;searches();
+ let links=[];
+ try{links=JSON.parse(localStorage.getItem('medianoche-links')||'[]');}catch{}
+ function showLinks(){
+   $('savedLinks').replaceChildren(...links.map(url=>{
+     const li=document.createElement('li'),a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+     a.textContent=new URL(url).hostname+' · Abrir';li.append(a);return li;
+   }));
+ }
+ $('saveLink').onclick=()=>{
+   try{
+     const u=new URL($('externalLink').value);
+     if(u.protocol!=='https:'||!['youtube.com','www.youtube.com','music.youtube.com','youtu.be','open.spotify.com'].includes(u.hostname))throw Error();
+     if(!links.includes(u.href))links.push(u.href);
+     localStorage.setItem('medianoche-links',JSON.stringify(links));$('externalLink').value='';showLinks();feedback('Enlace guardado.');
+   }catch{feedback('Usá un enlace HTTPS de YouTube o Spotify.');}
+ };
+ showLinks();
  const code=new URLSearchParams(location.hash.slice(1)).get('pair');
  if(code){$('token').value=code;history.replaceState(null,'',location.pathname);join(code);}
  addEventListener('pagehide',()=>peer?.destroy());

@@ -61,3 +61,13 @@ La carpeta `site/` contiene la versión estática para GitHub Pages. La pantalla
 Para vincular dispositivos, abrí **Vincular** en la pantalla y copiá el enlace al teléfono. El panel conecta directamente con la pantalla mediante WebRTC y el servicio de señalización PeerJS Cloud. El código funciona como una clave de acceso, así que compartilo solo con quien deba controlar la pantalla. La pantalla debe permanecer abierta y conectada. Las redes que bloquean conexiones entre pares pueden requerir un servidor TURN propio o la versión Node.
 
 Las pistas enviadas se guardan en el navegador de la pantalla mediante IndexedDB. Se pueden perder si se borran los datos del navegador. GitHub Pages no ejecuta el servidor Node de la versión original.
+
+## Pantalla publicada
+
+La versión de Pages muestra un árbol animado, fuegos y nieve. **Vincular** abre un QR que lleva al panel ya conectado. La pantalla debe seguir abierta.
+
+La pista aportada «El Año Viejo» queda seleccionada para medianoche en la versión Pages. Se puede cambiar o quitar desde el panel. Activá el sonido en la pantalla antes del evento si el navegador lo solicita.
+
+El panel permite guardar enlaces de YouTube y Spotify como accesos externos. La reproducción automática en la pantalla utiliza archivos de audio incluidos o subidos al navegador de la pantalla. Los enlaces externos se abren en sus servicios y no conectan cuentas de Spotify.
+
+El archivo de audio incluido en `site/` es público junto con el sitio. Las imágenes WebP del árbol se usan en el modo de bajo consumo.

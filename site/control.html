@@ -13,7 +13,15 @@
 <div class="row"><button id="play" type="button">Reproducir</button><button id="pause" type="button">Pausar</button></div>
 <label for="volume">Volumen <span id="volumeValue">65%</span></label><input id="volume" type="range" min="0" max="100" value="65">
 <label for="upload">Agregar audio · MP3, WAV, OGG o M4A hasta 20 MB</label><input id="upload" type="file" accept=".mp3,.wav,.ogg,.m4a">
-<button id="sendAudio" type="button">Subir pista</button></section>
+<button id="sendAudio" type="button">Subir pista</button>
+<label for="midnightTrack">Pista de medianoche</label><select id="midnightTrack"></select></section>
+<section class="panel"><h2>Buscar y guardar enlaces</h2>
+<label for="searchSong">Buscar canción</label><input id="searchSong" value="El Año Viejo Tony Camargo">
+<div class="row"><a id="searchYoutube" target="_blank" rel="noopener noreferrer">Buscar en YouTube ↗</a><a id="searchSpotify" target="_blank" rel="noopener noreferrer">Buscar en Spotify ↗</a></div>
+<label for="externalLink">Enlace de YouTube o Spotify</label><input id="externalLink" type="url" placeholder="https://">
+<button id="saveLink" type="button">Guardar enlace</button><ul id="savedLinks"></ul>
+<p>Los enlaces se abren en su servicio. Para reproducir una pista en la pantalla, subí un archivo de audio autorizado.</p>
+</section>
 <section class="panel"><h2>Celebración</h2>
 <label for="quality">Calidad de animación</label><select id="quality"><option value="auto">Automática</option><option value="low">Baja · pantallas lentas</option><option value="high">Alta</option></select>
 <label class="check"><input id="effects" type="checkbox" checked> Fuegos automáticos</label>

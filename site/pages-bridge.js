@@ -1,7 +1,7 @@
 (() => {
  const $=id=>document.getElementById(id);
- const defaults=()=>({quality:'auto',effects:true,track:'builtin',volume:.65,playing:true,offset:0,startedAt:Date.now(),event:0});
- const builtin={id:'builtin',name:'Auld Lang Syne',url:'./auld-lang-syne.wav'};
+ const defaults=()=>({quality:'auto',effects:true,track:'',midnightTrack:'ano-viejo',volume:.65,playing:false,offset:0,startedAt:Date.now(),event:0,lastYear:0});
+ const builtin={id:'ano-viejo',name:'Tony Camargo · El Año Viejo',url:'./el-ano-viejo.mp3'};
  const clients=new Set();
  let state,tracks=[builtin],peer,code='';
  function db(){
@@ -36,6 +36,7 @@
    if(['auto','low','high'].includes(p.quality))state.quality=p.quality;
    if(typeof p.effects==='boolean')state.effects=p.effects;
    if(typeof p.volume==='number'&&Number.isFinite(p.volume))state.volume=Math.max(0,Math.min(1,p.volume));
+   if(p.midnightTrack===''||tracks.some(t=>t.id===p.midnightTrack))state.midnightTrack=p.midnightTrack;
    if(tracks.some(t=>t.id===p.track)&&p.track!==state.track){state.track=p.track;state.offset=0;state.startedAt=Date.now();}
    if(typeof p.playing==='boolean'&&p.playing!==state.playing){
      if(!p.playing)state.offset+=Math.max(0,(Date.now()-state.startedAt)/1000);
@@ -57,7 +58,7 @@
    code='mc-'+crypto.randomUUID();
    peer=new Peer(code);
    peer.on('open',()=>{
-     $('pairCode').textContent=code;$('pairStatus').textContent='Código disponible';
+     drawQr();$('pairStatus').textContent='Listo para escanear';
      $('copyPair').disabled=false;
    });
    peer.on('connection',c=>{
@@ -99,15 +100,35 @@
      const saved=await storedTracks();
      tracks.push(...saved.map(t=>({id:t.id,name:t.name,url:URL.createObjectURL(t.blob)})));
    }catch{}
-   if(!tracks.some(t=>t.id===state.track))state.track='builtin';
-   publish();connect();
+   if(!tracks.some(t=>t.id===state.track)){state.track='';state.playing=false;}
+   if(!tracks.some(t=>t.id===state.midnightTrack))state.midnightTrack='ano-viejo';
+   publish();connect();checkMidnight();
  };
+
+ function link(){
+   const u=new URL('./control.html',location.href);u.hash='pair='+encodeURIComponent(code);return u.href;
+ }
+ function drawQr(){
+   const qr=qrcode(0,'M');qr.addData(link());qr.make();
+   const canvas=$('pairQr'),ctx=canvas.getContext('2d'),n=qr.getModuleCount(),border=4,cell=Math.floor(320/(n+border*2));
+   const width=cell*(n+border*2);canvas.width=canvas.height=width;
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,width,width);ctx.fillStyle='#101522';
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+border)*cell,(y+border)*cell,cell,cell);
+ }
+ function checkMidnight(){
+   if(!state)return;
+   const now=Date.now(),year=new Date(now-6*3600000).getUTCFullYear(),jan=Date.UTC(year,0,1,6);
+   if(now>=jan&&now-jan<60000&&state.lastYear!==year&&tracks.some(t=>t.id===state.midnightTrack)){
+     state.lastYear=year;state.track=state.midnightTrack;state.offset=0;state.startedAt=jan;state.playing=true;state.event++;publish();
+   }
+ }
+ window.pagesEnded=()=>{if(state?.playing){state.playing=false;state.offset=0;state.startedAt=Date.now();publish();}};
+ setInterval(checkMidnight,500);
  $('pairButton').onclick=()=>$('pairDialog').showModal();
  $('copyPair').disabled=true;
  $('copyPair').onclick=async()=>{
-   const link=new URL('./control.html',location.href);link.hash='pair='+encodeURIComponent(code);
-   try{await navigator.clipboard.writeText(link.href);$('pairStatus').textContent='Enlace copiado';}
-   catch{$('pairStatus').textContent='Copiá el código para conectarte.';}
+   try{await navigator.clipboard.writeText(link());$('pairStatus').textContent='Enlace copiado';}
+   catch{$('pairStatus').textContent='Escaneá el QR para conectarte.';}
  };
  addEventListener('pagehide',()=>peer?.destroy());
 })();
