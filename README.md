@@ -79,6 +79,12 @@ El panel permite buscar canciones y controlar la reproducción en un dispositivo
 
 La sesión de autorización se guarda solo en la pestaña del panel. Si cerrás la pestaña, puede ser necesario conectar de nuevo. Los controles requieren acceso a la API de Spotify y un dispositivo disponible.
 
+## Pantallas antiguas
+
+La pantalla selecciona automáticamente una vista ligera si faltan funciones del navegador. En esa vista, **Probar sonido** reproduce unos segundos de la pista y **Vincular teléfono** abre el QR. La vinculación necesita WebRTC, acceso a Internet y un contexto seguro con generación aleatoria. Si el televisor carece de estas funciones, usá un dispositivo HDMI con navegador actualizado.
+
+Los navegadores pueden bloquear la reproducción automática después de una espera o recarga. Probá el sonido en la pantalla antes de medianoche y mantené la página abierta. El navegador y el volumen del televisor siguen determinando si se escucha.
+
 El panel permite guardar enlaces de YouTube y Spotify como accesos externos. La reproducción automática en la pantalla utiliza archivos de audio incluidos o subidos al navegador de la pantalla. Los enlaces externos se abren en sus servicios y no conectan cuentas de Spotify.
 
 El archivo de audio incluido en `site/` es público junto con el sitio. Las imágenes WebP del árbol se usan en el modo de bajo consumo.
