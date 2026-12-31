@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080f20"><title>Control · Medianoche</title>
+<link rel="stylesheet" href="/styles.css"></head>
+<body class="admin">
+<main class="console">
+<header class="console-head"><div><p class="kicker">Medianoche</p><h1>Panel de control</h1></div><a href="/" target="_blank" rel="noopener">Abrir pantalla ↗</a></header>
+<p class="intro">Los cambios se reflejan en todas las pantallas conectadas.</p>
+<form id="login" class="panel"><h2>Acceso</h2><label for="token">Token de control</label><input id="token" type="password" autocomplete="current-password" required><button>Entrar al panel</button></form>
+<div id="panel" hidden>
+<section class="panel"><h2>Música</h2>
+<label for="track">Pista</label><select id="track"></select>
+<div class="row"><button id="play" type="button">Reproducir</button><button id="pause" type="button">Pausar</button></div>
+<label for="volume">Volumen <span id="volumeValue">65%</span></label><input id="volume" type="range" min="0" max="100" value="65">
+<label for="upload">Agregar audio · MP3, WAV, OGG o M4A hasta 20 MB</label><input id="upload" type="file" accept=".mp3,.wav,.ogg,.m4a">
+<button id="sendAudio" type="button">Subir pista</button></section>
+<section class="panel"><h2>Celebración</h2>
+<label for="quality">Calidad de animación</label><select id="quality"><option value="auto">Automática</option><option value="low">Baja · pantallas lentas</option><option value="high">Alta</option></select>
+<label class="check"><input id="effects" type="checkbox" checked> Fuegos automáticos</label>
+<button id="finale" type="button">Lanzar gran celebración</button></section>
+<button id="logout" type="button">Cerrar sesión del panel</button>
+</div>
+<p id="feedback" role="status" aria-live="polite"></p>
+</main><script src="/control.js"></script></body></html>

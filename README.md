@@ -1,0 +1,55 @@
+# Medianoche
+
+Cuenta regresiva de Año Nuevo con una escena 3D en Canvas, fuegos animados y un panel remoto. El reloj usa la medianoche de Costa Rica, UTC−6.
+
+## Ejecutar
+
+Se necesita Node.js 20 o superior.
+
+~~~sh
+npm ci
+npm start
+~~~
+
+Abrí http://localhost:3000 para la pantalla y http://localhost:3000/control para el panel. El servidor imprime un token temporal en la terminal si no se configura `CONTROL_TOKEN`. Ingresá ese token en el panel.
+
+Para fijar el token, definí `CONTROL_TOKEN` con un secreto largo y aleatorio antes de iniciar. Por ejemplo, en PowerShell:
+
+~~~powershell
+$env:CONTROL_TOKEN = "tu-secreto-largo-y-aleatorio"
+npm start
+~~~
+
+## Usar el teléfono y el televisor
+
+Ambos dispositivos deben abrir la misma dirección del servidor. En una red local, usá la IP del equipo que ejecuta Node, por ejemplo `http://192.168.1.20:3000`. Permití el puerto en el firewall de esa red. Abrí `/` en la pantalla y `/control` en el teléfono. Para acceso desde Internet, alojá el servidor detrás de HTTPS con soporte para conexiones SSE de larga duración.
+
+El panel permite seleccionar y subir pistas, cambiar volumen, pausar, lanzar fuegos y ajustar la calidad. Los cambios llegan a las pantallas mediante eventos enviados por el servidor. Las pistas admitidas son WAV, MP3, OGG y M4A de hasta 20 MB. Se guardan junto con el estado en `data/`. Configurá `DATA_DIR` para usar un volumen persistente. Ejecutá una sola instancia del servidor con este almacenamiento.
+
+El navegador puede bloquear el audio automático. Si aparece «Activar sonido», tocá ese botón una vez en cada pantalla. Revisá también el volumen y la salida de audio del dispositivo. Una pantalla que suspenda la pestaña puede retrasar la reproducción. El panel no puede saltarse los permisos del navegador.
+
+## Escena y medianoche
+
+La esfera y sus anillos se proyectan desde coordenadas 3D. Se pueden girar arrastrando. La escena adapta su detalle a equipos lentos y respeta la preferencia de movimiento reducido. Al tocar el cielo se lanzan fuegos. Durante el primer minuto del año aparece «¡Feliz Año Nuevo!» y se lanza la celebración. Si está seleccionada la pista incluida, se sincroniza desde el inicio de la medianoche.
+
+## Música incluida
+
+«Auld Lang Syne», arreglo para guitarra de Felix Horetzky, Nº 31 de *60 National Airs of Different Nations*, publicado por Chappell en torno a 1840. La partitura histórica es de dominio público. La transcripción de Mutopia está identificada como dominio público y se conserva aquí como MIDI de referencia.
+
+- Partitura y transcripción: https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1121
+- Referencia bibliográfica: https://www.digitalguitararchive.com/2013/02/horetzky-works/
+- Archivo de referencia: `score/horetzky31.mid`
+
+El WAV incluido se sintetizó localmente a partir de ese MIDI con un instrumento pulsado. Para regenerarlo, ejecutá `npm run render:music` después de `npm ci`.
+
+## Verificación
+
+~~~sh
+npm test
+~~~
+
+Las pruebas cubren autenticación, cambios de estado, eventos en vivo, subida y lectura parcial de audio. El repositorio incluye una acción de GitHub para ejecutarlas.
+
+## Despliegue
+
+El proyecto incluye un Dockerfile y funciona con cualquier alojamiento que ejecute Node. Configurá `PORT`, `CONTROL_TOKEN` y un volumen persistente para `DATA_DIR`. GitHub Pages por sí solo no ejecuta el servidor de sincronización. Protegé el token y usá HTTPS si exponés el servicio a Internet. Las pantallas y las pistas son públicas para quienes tengan acceso a la dirección del servidor.
