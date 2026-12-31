@@ -2,7 +2,7 @@
  const canvas=document.getElementById('orb'),ctx=canvas.getContext('2d');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const TAU=Math.PI*2;
- let size=0,ratio=1,last=0,drag=0,spin=0,active=false,prevX=0,autoLow=false,slowFrames=0;
+ let size=0,ratio=1,last=0,drag=0,spin=0,active=false,prevX=0,autoLow=true,slowFrames=0,fastFrames=0,previousFrame=0;
  function rotate(p,a,b,c){
    let [x,y,z]=p,co=Math.cos(a),si=Math.sin(a);
    [y,z]=[y*co-z*si,y*si+z*co];
@@ -26,7 +26,12 @@
    requestAnimationFrame(draw);
    const started=performance.now();
    const low=window.orbQuality==='low'||window.orbQuality==='auto'&&(autoLow||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4));
-   if(t-last<(low?65:40))return;
+   if(previousFrame&&window.orbQuality==='auto'){
+     const interval=t-previousFrame;
+     if(interval<23){if(++fastFrames>90)autoLow=false;}else{fastFrames=0;if(interval>55)autoLow=true;}
+   }
+   previousFrame=t;
+   if(t-last<(low?42:40))return;
    const dt=Math.min(60,t-last);last=t;
    if(!reduced&&!active)spin+=dt*.00012;
    const rect=canvas.getBoundingClientRect(),W=rect.width,H=rect.height;
@@ -40,6 +45,64 @@
    const shadow=ctx.createRadialGradient(0,0,0,0,0,S*.94);
    shadow.addColorStop(0,'rgba(0,0,0,.65)');shadow.addColorStop(1,'rgba(0,0,0,0)');
    ctx.fillStyle=shadow;ctx.fillRect(-S,-S,S*2,S*2);ctx.restore();
+   if(low){
+     const R=S*.58*4.8/Math.sqrt(4.8*4.8-.58*.58),turn=spin+drag;
+     const project=p=>{const f=4.8/(4.8-p[2]);return [cx+p[0]*S*f,cy-p[1]*S*f];};
+     const rings=[
+       {r:.83,a:.92,b:.15+Math.sin(turn*.5)*.07,c:-.36,width:.075},
+       {r:.96,a:.92,b:.15+Math.sin(turn*.5)*.07,c:-.36,width:.018},
+       {r:.72,a:-.55,b:.43,c:.55,width:.022}
+     ];
+     const parts=rings.map(r=>{
+       const pts=[];
+       for(let i=0;i<=80;i++){
+         const u=i*TAU/80,p=rotate([r.r*Math.cos(u),r.r*Math.sin(u),0],r.a,r.b,r.c);
+         pts.push({p,xy:project(p)});
+       }
+       return {r,pts};
+     });
+     function ringPass(front){
+       for(const {r,pts} of parts){
+         ctx.beginPath();
+         for(let i=1;i<pts.length;i++){
+           const a=pts[i-1],b=pts[i],x=(a.xy[0]+b.xy[0])/2,y=(a.xy[1]+b.xy[1])/2;
+           const near=(a.p[2]+b.p[2])/2>.12||Math.hypot(x-cx,y-cy)>R*1.02;
+           if(near!==front)continue;
+           ctx.moveTo(...a.xy);ctx.lineTo(...b.xy);
+         }
+         const metal=ctx.createLinearGradient(cx-S,cy-S,cx+S,cy+S);
+         metal.addColorStop(0,'#fff0bb');metal.addColorStop(.21,'#d69b51');metal.addColorStop(.4,'#75441f');
+         metal.addColorStop(.58,'#eab971');metal.addColorStop(.76,'#fff0ae');metal.addColorStop(1,'#805126');
+         ctx.lineCap='butt';ctx.strokeStyle='#57361d';ctx.lineWidth=S*r.width+1.5;ctx.stroke();
+         ctx.strokeStyle=metal;ctx.lineWidth=S*r.width;ctx.stroke();
+         ctx.strokeStyle='rgba(255,223,159,.5)';ctx.lineWidth=Math.max(.7,S*r.width*.10);ctx.stroke();
+       }
+     }
+     ringPass(false);
+     ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.clip();
+     const g=ctx.createRadialGradient(cx-R*.45,cy-R*.58,R*.04,cx+R*.3,cy+R*.28,R*1.55);
+     g.addColorStop(0,'#87a6af');g.addColorStop(.14,'#4b728a');g.addColorStop(.38,'#254966');g.addColorStop(.68,'#122941');g.addColorStop(1,'#080f23');
+     ctx.fillStyle=g;ctx.fillRect(cx-R,cy-R,2*R,2*R);
+     const basis=[[1,0,0],[0,1,0],[0,0,1]].map(p=>rotate(p,.18,turn,.08));
+     const rot=p=>[0,1,2].map(i=>p[0]*basis[0][i]+p[1]*basis[1][i]+p[2]*basis[2][i]);
+     function grid(points){
+       ctx.beginPath();let drawing=false;
+       for(const p0 of points){
+         const p=rot(p0);if(p[2]<.07){drawing=false;continue;}
+         const xy=project(p);if(drawing)ctx.lineTo(...xy);else{ctx.moveTo(...xy);drawing=true;}
+       }
+       ctx.strokeStyle='rgba(231,188,123,.32)';ctx.lineWidth=.8;ctx.stroke();
+     }
+     for(let j=1;j<9;j++){
+       const v=-Math.PI/2+j*Math.PI/9,pts=[];
+       for(let i=0;i<=32;i++)pts.push(sphere(i*TAU/32,v,.581));grid(pts);
+     }
+     for(let j=0;j<16;j++){
+       const pts=[];for(let i=0;i<=20;i++)pts.push(sphere(j*TAU/16,-Math.PI/2+i*Math.PI/20,.581));grid(pts);
+     }
+     ctx.restore();ringPass(true);
+     return;
+   }
    const faces=[], project=p=>{const f=4.8/(4.8-p[2]);return [cx+p[0]*S*f,cy-p[1]*S*f];};
    const light=[-.43,.68,.59];
    function face(points,kind,engrave=false){
