@@ -55,4 +55,5 @@
  setInterval(clock,250);
  setInterval(()=>{if(unlocked&&state?.playing)syncAudio();},10000);
  clock();
+ window.modernDisplayReady=!!(scene&&window.ResizeObserver&&window.crypto&&crypto.randomUUID&&window.HTMLDialogElement&&HTMLDialogElement.prototype.showModal&&window.CSS&&CSS.supports('display','grid')&&CSS.supports('font-size','clamp(1px,2vw,3px)'));
 })();
